@@ -6,7 +6,7 @@ metadata:
   labels:
     app: ramameet-signaling
 spec:
-  replicas: 2
+  replicas: 1
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -20,6 +20,7 @@ spec:
       labels:
         app: ramameet-signaling
     spec:
+      automountServiceAccountToken: false
       imagePullSecrets:
         - name: dockerhub-secret
       containers:
@@ -29,6 +30,11 @@ spec:
           command: ["node", "/app/signaling/dist/index.js"]
           ports:
             - containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: SIGNALING_PORT
+              value: "4000"
           envFrom:
             - configMapRef:
                 name: ramameet-config
@@ -36,6 +42,16 @@ spec:
             - secretRef:
                 name: ramameet-secrets
                 optional: true
+          readinessProbe:
+            tcpSocket:
+              port: 4000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 4000
+            initialDelaySeconds: 15
+            periodSeconds: 20
 ---
 apiVersion: v1
 kind: Service

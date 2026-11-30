@@ -32,15 +32,16 @@ metadata:
   name: ramameet-ingress
   namespace: default
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    # Buka komentar baris ini & blok tls nanti setelah cert-manager terpasang di EKS
+    # cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: web
     traefik.ingress.kubernetes.io/router.middlewares: default-ramameet-ratelimit@kubernetescrd,default-ramameet-headers@kubernetescrd
 spec:
   ingressClassName: traefik
-  tls:
-    - hosts:
-        - meet.portofoliorama.my.id
-      secretName: ramameet-tls
+  # tls:
+  #   - hosts:
+  #       - meet.portofoliorama.my.id
+  #     secretName: ramameet-tls
   rules:
     - host: meet.portofoliorama.my.id
       http:
