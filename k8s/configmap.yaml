@@ -4,12 +4,12 @@ metadata:
   name: ramameet-config
   namespace: default
 data:
-  NEXT_PUBLIC_APP_URL: "https://meet.yourdomain.com"
-  NEXT_PUBLIC_LIVEKIT_URL: "wss://meet.yourdomain.com"
+  NEXT_PUBLIC_APP_URL: "https://meet.portofoliorama.my.id"
+  NEXT_PUBLIC_LIVEKIT_URL: "wss://meet.portofoliorama.my.id"
   LIVEKIT_HTTP_URL: "http://ramameet-livekit:7880"
-  NEXT_PUBLIC_SIGNALING_URL: "https://meet.yourdomain.com"
+  NEXT_PUBLIC_SIGNALING_URL: "https://meet.portofoliorama.my.id"
   SIGNALING_PORT: "4000"
-  CORS_ORIGIN: "https://meet.yourdomain.com"
+  CORS_ORIGIN: "https://meet.portofoliorama.my.id"
 ---
 apiVersion: v1
 kind: ConfigMap
