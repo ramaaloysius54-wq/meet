@@ -6,7 +6,7 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: ramameet
+  project: default
   source:
     repoURL: https://github.com/ramaaloysius54-wq/meet.git
     targetRevision: main
